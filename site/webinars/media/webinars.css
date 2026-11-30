@@ -1,0 +1,108 @@
+/* Webinars pages on the live pascalailabs.com CSS (new design system: /events, /platform).
+   Colours: teal-950 #052A2E, teal-990 #031B1E, ink #0B1F21, ink-2 #33464A, mute #6B7979, line #E3E7E4,
+   cream #F6F3EA, brand #279C7B, brand-2 #1E8673, mint #55C390 / #8DE2B5. */
+body { background: #fff; }
+.wbx-fill { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* featured-webinar bar above the nav (the live site runs one) */
+.wbx-topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 51; height: 36px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; background: #279C7B; color: #fff; font-size: 13px; white-space: nowrap; overflow: hidden; }
+.wbx-topbar span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.wbx-topbar-sep { opacity: .7; }
+.wbx-topbar a { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+
+/* light / dark nav, switched by chrome.js depending on the surface underneath (as the live site does) */
+nav[data-wbx-nav] { transition: opacity .2s ease; }
+nav[data-wbx-nav].wbx-off { opacity: 0; visibility: hidden; pointer-events: none; }
+.wbx-dd[hidden] { display: none; }
+[data-demo] { cursor: pointer; }
+
+/* mobile menu */
+.wbx-mnav { position: fixed; inset: calc(36px + 76px) 0 0 0; z-index: 49; background: #fff; overflow-y: auto; }
+.wbx-mnav[hidden] { display: none; }
+.wbx-mnav-in { display: flex; flex-direction: column; padding: 16px 24px 40px; }
+.wbx-mnav a { padding: 12px 0; font-size: 18px; color: #0B1F21; border-bottom: 1px solid #E3E7E4; }
+.wbx-mnav a.sub { padding-left: 16px; font-size: 16px; }
+.wbx-mnav p { padding: 18px 0 6px; font-size: 13px; color: #6B7979; }
+.wbx-mnav .wbx-mnav-btn { margin-top: 24px; border: 0; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; background: #052A2E; color: #fff; font-size: 15px; }
+
+/* FAQ (live new-design accordion) */
+.wbx-faq .wbx-chev { transition: transform .2s ease; }
+.wbx-faq button[aria-expanded="true"] .wbx-chev { transform: rotate(180deg); }
+.wbx-faq p[hidden] { display: none; }
+
+/* player */
+.wb-player { position: relative; aspect-ratio: 16 / 9; background: #000; border: 1px solid rgba(141,226,181,.16); border-radius: 12px; overflow: hidden; }
+.wb-video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.wb-gate { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; background: rgba(5, 42, 46, .93); text-align: center; }
+.wb-gate[hidden] { display: none; }
+.wb-gate-in { max-width: 540px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.wb-gate-k { font-size: 14px; color: #8DE2B5; }
+.wb-gate-h { font-size: clamp(24px, 3vw, 38px); line-height: 1.15; font-weight: 400; letter-spacing: -.03em; color: #fff; }
+.wb-gate-p { color: #B7CCC6; font-size: 17px; line-height: 1.55; margin-bottom: 8px; }
+.wb-replay { color: #9DB8B1; font-size: 14.5px; text-decoration: underline; text-underline-offset: 3px; background: none; cursor: pointer; }
+.wb-replay:hover { color: #fff; }
+.wbx-under { display: grid; grid-template-columns: auto 1fr; gap: 14px 56px; padding-top: 22px; align-items: start; }
+.wb-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 15px; color: #B7CCC6; }
+.wb-badge { font-size: 13px; font-weight: 500; color: #052A2E; background: #8DE2B5; padding: 4px 12px; border-radius: 999px; }
+.wbx-disc { font-size: 13px; line-height: 1.6; color: rgba(255,255,255,.58); max-width: 660px; justify-self: end; }
+.wbx-disc span { color: #E8F1EE; font-weight: 500; }
+
+/* chapters: the live agenda list, tightened for 14 rows */
+.wb-ch li { border-top: 1px solid #D3D9D5; }
+.wb-ch button { width: 100%; display: grid; grid-template-columns: 220px minmax(0, 1fr) auto; gap: 48px; align-items: baseline; padding: 22px 0; text-align: left; background: none; cursor: pointer; color: #0B1F21; transition: color .15s; }
+.wb-ch button:hover span { color: #07434A; }
+.wb-ch time { font-size: 15px; color: #6B7979; font-variant-numeric: tabular-nums; }
+.wb-ch span { font-size: 22px; font-weight: 400; letter-spacing: -.02em; line-height: 1.3; }
+.wb-ch em { font-style: normal; font-size: 13.5px; color: #1E8673; white-space: nowrap; }
+.wb-lock { display: inline-grid; color: #98A3A2; }
+.wb-lock svg { width: 16px; height: 16px; }
+
+/* form states */
+.wb-form[hidden], .wb-done[hidden], .wb-err[hidden] { display: none; }
+.wb-err { color: #FFB4A6; font-size: 14px; }
+.wb-form input[aria-invalid="true"] { border-color: #FF8A75; }
+
+@media (max-width: 979px) {
+  .wbx-under { grid-template-columns: 1fr; }
+  .wbx-disc { justify-self: start; }
+}
+@media (max-width: 767px) {
+  .wb-ch button { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 14px; padding: 18px 0; }
+  .wb-ch span { font-size: 18px; }
+  .wb-gate-p { display: none; }
+  .wbx-topbar span:first-child, .wbx-topbar-sep { display: none; }
+  /* the live site swaps these footer classes in JS below 768px */
+  [data-name="Marketing Footer Nav"] { flex-direction: column !important; gap: 48px !important; }
+  [data-name="Marketing Footer Nav"] > div { flex: none !important; width: 100%; gap: 8px !important; }
+  [data-name="Address"] { grid-template-columns: 1fr !important; gap: 32px !important; }
+}
+
+/* once the page scrolls, the dark nav sits on solid teal so hero text never shows through it */
+nav[data-wbx-nav="dark"].wbx-solid { background: rgba(5, 42, 46, .97); backdrop-filter: blur(12px); }
+@media (max-width: 767px) {
+  .wb-ch button { row-gap: 6px; }
+  .wb-ch em { grid-column: 2; grid-row: 2; }
+}
+
+/* webinar hero: title balanced over two even lines, subtitle in the mint-grey the live heroes use */
+.wbx-h1 { text-wrap: balance; }
+.wbx-h1-sub { color: #9DB8B1; text-wrap: balance; }
+@media (max-width: 767px) {
+  .wbx-kick { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .wbx-kick span:first-child { border-right: 0; padding-right: 0; }
+}
+
+/* disclaimer: one tiny line across the bottom of the video band, below the preview note */
+.wbx-under { display: block; }
+.wbx-disc { max-width: none; margin-top: 18px; padding-top: 12px; border-top: 1px solid rgba(141,226,181,.12); font-size: 10.5px; line-height: 1.5; letter-spacing: .01em; color: rgba(255,255,255,.42); }
+.wbx-disc span { color: rgba(255,255,255,.62); font-weight: 500; }
+
+/* video band: these two values are not in the live Tailwind build, so set them here */
+#watch { background: #031B1E; }
+#watch > div { max-width: 1152px; }
+
+/* top banner: the live site's markup and type (14px, regular, underlined CTA) */
+.wbx-topbar { font-size: 14px; background: #279C7B; }
+.wbx-topbar a { display: block; font-weight: 400; text-decoration: none; }
+.wbx-topbar a span:last-child { text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 767px) { .wbx-topbar span:first-child, .wbx-topbar .mx-2 { display: inline; } .wbx-topbar a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }

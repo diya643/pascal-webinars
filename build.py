@@ -275,7 +275,9 @@ AMC_CHAPTERS = [(0, "0:00", "Introductions"), (78, "1:18", "How AI is changing i
                 (850, "14:10", "What AI gives back to the desk"), (1212, "20:12", "The ROI of AI"),
                 (1492, "24:52", "Is there still an edge when everyone has AI?"), (1984, "33:04", "Where a fund house should start"),
                 (2331, "38:51", "Audience Q&A: trusting AI output"), (2566, "42:46", "Cutting through the AI hype")]
-AMC_PREVIEW = {78: "In the preview", 273: "Starts in the preview"}  # preview clip = full 1:17.7 to 6:21.3
+AMC_PREVIEW = {78: "In the preview", 273: "Starts in the preview", 1984: "Excerpt in the preview"}
+# preview clip (kotak-amc-webinar/web_preview.py) = full 1:17.7-6:21.3, a 2.5 s card, then full 37:05.9-38:47.0 at preview 306.1
+AMC_PT = {1984: 306.1}  # chapter -> where its excerpt starts inside the preview clip
 
 AMC_DISCLAIMER = ("The views expressed in this webinar are the speakers' personal views and do not necessarily reflect the views of Kotak Mahindra Asset Management Company, "
                   "Kotak Mahindra Group, Pascal AI Labs or any other organisation. This session is for information only and does not constitute investment advice or a recommendation.")
@@ -295,7 +297,7 @@ AMC_FAQ = [  # the live homepage FAQ, word for word (17 Dec 2026)
 
 def amc():
     chapters = "".join(
-        f'<li data-t="{t}"><button type="button"><time>{ts}</time><span>{html.escape(n)}</span>'
+        f'<li data-t="{t}"' + (f' data-pt="{AMC_PT[t]}"' if t in AMC_PT else "") + f'><button type="button"><time>{ts}</time><span>{html.escape(n)}</span>'
         + (f'<em>{AMC_PREVIEW[t]}</em>' if t in AMC_PREVIEW else f'<i class="wb-lock">{LOCK}</i>') + "</button></li>" for t, ts, n in AMC_CHAPTERS)
     li_icon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>'
 
@@ -311,10 +313,10 @@ def amc():
 <p class="wbn-sub">When Every Fund House Has AI</p>
 <div class="wbn-actions"><a href="#watch" class="wbn-btn wbn-btn-w">Watch the preview</a><a href="#access" class="wbn-btn wbn-btn-o">Get the full recording</a></div>
 <dl class="wbn-facts"><div><dt>Recorded</dt><dd>8 December 2026</dd></div><div><dt>Length</dt><dd>45 minutes<small>First 5 minutes free to watch</small></dd></div>
-<div><dt>Speakers</dt><dd>Sudheer Guntupalli and Vibhav Viswanathan<small>Kotak Mahindra AMC · Pascal AI Labs</small></dd></div></dl>
+<div><dt>Speakers</dt><dd>Sudheer Guntupalli and Vibhav Viswanathan<small>Kotak Mutual Fund · Pascal AI Labs</small></dd></div></dl>
 
 <div id="watch" aria-label="Webinar video">
-<div class="wb-player" data-webinar="kotak-amc-where-alpha-comes-from" data-length="45 minutes" data-preview-start="77.7" data-preview-len="303.6" data-full-src="">
+<div class="wb-player" data-webinar="kotak-amc-where-alpha-comes-from" data-length="45 minutes" data-preview-start="77.7" data-preview-len="407.2" data-seg-len="303.6" data-resume="381.3" data-full-src="">
 <video class="wb-video" controls playsinline preload="metadata" poster="{M}/kotak-amc-poster.webp" width="1280" height="720" aria-label="Webinar video: Where Alpha Comes From"><source src="{M}/kotak-amc-preview.mp4" type="video/mp4"></video>
 <div class="wb-gate" hidden><div class="wb-gate-in"><p class="wb-gate-k">End of the free preview</p><p class="wb-gate-h">Watch the full 45-minute session</p>
 <p class="wb-gate-p">The rest covers the three I's of ideation, what AI gives back to the desk, the ROI case, where the edge comes from and audience questions on trust.</p>
@@ -327,13 +329,13 @@ def amc():
 <section class="wbn-sec wbn-grey" aria-labelledby="about-title"><div class="wbn-in"><div class="wbn-split">
 <h2 id="about-title" class="wbn-h2">About the webinar</h2>
 <div><p class="wbn-lead">AI has moved into the investment process faster than most fund houses expected. In Mercer&#x27;s February 2026 survey of 131 asset managers globally, 55% had integrated AI into at least one of their investment processes, and 91% plan to increase their use of AI over the next 12 months. As the same models reach every desk and get cheaper each year, access to AI will stop being an advantage on its own. The open question for active managers is where the edge goes next.</p>
-<p class="wbn-lead"><strong>Sudheer Guntupalli</strong>, Fund Manager at Kotak Mahindra AMC, and <strong>Vibhav Viswanathan</strong>, co-founder and CEO of Pascal AI Labs, take on that question from 2 sides: the investment desk, and the work of building AI for financial institutions. They discuss what AI has already changed in investment research and why access to models alone won&#x27;t stay a differentiator. They also cover why a firm&#x27;s proprietary research, institutional memory and ability to update its views may matter more, how the jobs of analysts and fund managers will change, and what governance a fund house needs before AI can influence an investment decision.</p></div></div>
+<p class="wbn-lead"><strong>Sudheer Guntupalli</strong>, Fund Manager at Kotak Mutual Fund, and <strong>Vibhav Viswanathan</strong>, co-founder and CEO of Pascal AI Labs, take on that question from 2 sides: the investment desk, and the work of building AI for financial institutions. They discuss what AI has already changed in investment research and why access to models alone won&#x27;t stay a differentiator. They also cover why a firm&#x27;s proprietary research, institutional memory and ability to update its views may matter more, how the jobs of analysts and fund managers will change, and what governance a fund house needs before AI can influence an investment decision.</p></div></div>
 <dl class="wbn-meta wbn-card"><div><dt>Format</dt><dd>Recorded fireside conversation with audience Q&amp;A</dd></div><div><dt>For</dt><dd>Fund managers, research analysts and investment heads</dd></div><div><dt>Access</dt><dd>Free preview, full recording after sign-up</dd></div></dl>
 </div></section>
 
 <section class="wbn-sec wbn-grey2" aria-labelledby="speakers-title"><div class="wbn-in wbn-split">
 <h2 id="speakers-title" class="wbn-h2">Speakers</h2><div class="wbn-speakers">
-{sp("speaker-sudheer.webp", "Sudheer Guntupalli", "Fund Manager", "Kotak Mahindra AMC", "https://www.linkedin.com/in/sudheer-guntupalli-8482186b/")}
+{sp("speaker-sudheer.webp", "Sudheer Guntupalli", "Fund Manager", "Kotak Mutual Fund", "https://www.linkedin.com/in/sudheer-guntupalli-8482186b/")}
 {sp("speaker-vibhav-wbn.webp", "Vibhav Viswanathan", "Co-founder and CEO", "Pascal AI Labs", "https://www.linkedin.com/in/vibhav-viswanathan-13550015")}
 </div></div></section>
 
@@ -359,7 +361,7 @@ def amc():
 </div>
 {faq(AMC_FAQ)}"""
     ld = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Where Alpha Comes From: When Every Fund House Has AI",'
-          '"description":"Sudheer Guntupalli (Fund Manager, Kotak Mahindra AMC) and Vibhav Viswanathan (Co-founder and CEO, Pascal AI Labs) on where the edge comes from when every fund house has AI.",'
+          '"description":"Sudheer Guntupalli (Fund Manager, Kotak Mutual Fund) and Vibhav Viswanathan (Co-founder and CEO, Pascal AI Labs) on where the edge comes from when every fund house has AI.",'
           f'"thumbnailUrl":"https://pascalailabs.com{M}/kotak-amc-poster.jpg","uploadDate":"2026-12-17","duration":"PT44M57S",'
           f'"contentUrl":"https://pascalailabs.com{M}/kotak-amc-preview.mp4","publisher":{{"@type":"Organization","name":"Pascal AI Labs"}}}}</script>')
     page(AMC, "Where Alpha Comes From | Webinar | Pascal AI",

@@ -14,6 +14,9 @@
   const KEY = "pascal-webinar:" + player.dataset.webinar;
   const START = parseFloat(player.dataset.previewStart || "0");
   const LEN = parseFloat(player.dataset.previewLen || "300");
+  // A preview can be two cuts: the first SEG seconds run straight on from START, then a card and a later excerpt.
+  const SEG = parseFloat(player.dataset.segLen || player.dataset.previewLen || "300");
+  const RESUME = parseFloat(player.dataset.resume || String(START + LEN)); // where the full video picks up after the preview
   const FULL = (player.dataset.fullSrc || "").trim();
   const status = document.querySelector("[data-status]");
   const badge = document.querySelector(".wb-badge");
@@ -59,7 +62,7 @@
     if (FULL) {
       msg.textContent = "The full session is unlocked in the player above.";
       if (onLoad) switchToFull(0, false);
-      else switchToFull(video.currentTime >= LEN - 0.5 ? START + LEN : START + video.currentTime, true);
+      else switchToFull(video.currentTime >= SEG - 0.5 ? RESUME : START + video.currentTime, true);
     } else {
       msg.textContent = "Thanks" + (who && who.name ? ", " + who.name.split(" ")[0] : "") + ". The full recording is on its way to " + ((who && who.email) || "your inbox") + ".";
       status.textContent = "Full recording sent by email.";
@@ -72,8 +75,9 @@
       const t = parseFloat(li.dataset.t);
       player.scrollIntoView({ behavior: "smooth", block: "center" });
       if (full) { video.currentTime = t; video.play().catch(() => {}); return; }
+      if (li.dataset.pt) { hideGate(); video.currentTime = parseFloat(li.dataset.pt); video.play().catch(() => {}); return; }
       const rel = t - START;
-      if (rel >= -1 && rel < LEN - 1) { hideGate(); video.currentTime = Math.max(0, rel); video.play().catch(() => {}); }
+      if (rel >= -1 && rel < SEG - 1) { hideGate(); video.currentTime = Math.max(0, rel); video.play().catch(() => {}); }
       else showGate();
     });
   });

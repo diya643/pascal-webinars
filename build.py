@@ -312,7 +312,7 @@ def amc():
 <h1 id="page-title" class="wbn-h1">Where Alpha Comes From</h1>
 <p class="wbn-sub">When Every Fund House Has AI</p>
 <div class="wbn-actions"><a href="#watch" class="wbn-btn wbn-btn-w">Watch the preview</a><a href="#access" class="wbn-btn wbn-btn-o">Get the full recording</a></div>
-<dl class="wbn-facts"><div><dt>Recorded</dt><dd>8 December 2026</dd></div><div><dt>Length</dt><dd>45 minutes<small>First 5 minutes free to watch</small></dd></div>
+<dl class="wbn-facts"><div><dt>Recorded</dt><dd>8 December 2026</dd></div><div><dt>Length</dt><dd>45 minutes<small>7 minutes free to watch</small></dd></div>
 <div><dt>Speakers</dt><dd>Sudheer Guntupalli and Vibhav Viswanathan<small>Kotak Mutual Fund · Pascal AI Labs</small></dd></div></dl>
 
 <div id="watch" aria-label="Webinar video">
@@ -322,7 +322,7 @@ def amc():
 <p class="wb-gate-p">The rest covers the three I's of ideation, what AI gives back to the desk, the ROI case, where the edge comes from and audience questions on trust.</p>
 <a class="wbn-btn wbn-btn-w" href="#access">Sign up to keep watching</a>
 <button type="button" class="wb-replay">Replay the preview</button></div></div></div>
-<div class="wbn-under"><p class="wb-status"><span class="wb-badge">Free preview</span><span data-status>5 minutes of 45. Sign up for the full recording.</span></p><a href="#access">Get the full recording</a></div>
+<div class="wbn-under"><p class="wb-status"><span class="wb-badge">Free preview</span><span data-status>7 minutes of 45. Sign up for the full recording.</span></p><a href="#access">Get the full recording</a></div>
 <div class="wbn-disc"><p><strong>Disclaimer.</strong> {AMC_DISCLAIMER}</p><p><strong>No stock recommendation.</strong> {AMC_NO_RECO}</p></div>
 </div></div></section>
 

@@ -106,3 +106,131 @@ nav[data-wbx-nav="dark"].wbx-solid { background: rgba(5, 42, 46, .97); backdrop-
 .wbx-topbar a { display: block; font-weight: 400; text-decoration: none; }
 .wbx-topbar a span:last-child { text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 767px) { .wbx-topbar span:first-child, .wbx-topbar .mx-2 { display: inline; } .wbx-topbar a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
+
+/* a second disclaimer paragraph sits right under the first */
+.wbx-disc + .wbx-disc { margin-top: 8px; padding-top: 0; border-top: 0; }
+
+/* ---------- webinar layout in the homepage palette (.wbn), used by /webinars/where-alpha-comes-from ----------
+   Same section rhythm as pascalailabs.com: black hero, cool-grey light sections (#F3F6F7 / #F9FAFA) with white cards,
+   a #171A1D dark band, the #0A0D12 FAQ. Black pill buttons on light, white on dark; green only as a small accent.
+   Plain CSS because the live Tailwind build lacks most arbitrary values. */
+.wbn { --black: #000; --night: #0A0D12; --g900: #171A1D; --grey: #F3F6F7; --grey2: #F9FAFA; --card: #fff;
+       --ink: #171A1D; --ink2: #4A5056; --mute: #7D7F83; --line: #E4E7E8; --mint: #8DE2B5; --green: #1C8672; color: var(--ink2); }
+.wbn-in { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+@media (min-width: 768px) { .wbn-in { padding: 0 56px; } }
+.wbn-sec { padding: 96px 0; }
+@media (min-width: 768px) { .wbn-sec { padding: 120px 0; } }
+.wbn-grey { background: var(--grey); } .wbn-grey2 { background: var(--grey2); } .wbn-dark { background: var(--g900); }
+.wbn-split { display: grid; gap: 28px; align-items: start; }
+@media (min-width: 900px) { .wbn-split { grid-template-columns: 1fr 1.6fr; gap: 64px; } }
+.wbn-h2 { font-size: clamp(30px, 3vw, 42px); font-weight: 400; line-height: 1.12; letter-spacing: -.03em; color: var(--ink); }
+.wbn-h2 span { color: var(--mute); }
+.wbn-lead { font-size: 18px; line-height: 1.7; color: var(--ink2); }
+.wbn-lead + .wbn-lead { margin-top: 20px; }
+.wbn-lead strong { color: var(--ink); font-weight: 600; }
+.wbn-link { display: inline-flex; gap: 6px; font-size: 14.5px; font-weight: 500; color: var(--green); }
+.wbn-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.wbn-btn { display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 22px; border-radius: 999px; background: var(--g900); color: #fff; font-size: 15px; font-weight: 500; border: 1px solid var(--g900); cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.wbn-btn:hover { background: #2B3035; border-color: #2B3035; }
+.wbn-btn-w { background: #fff; color: var(--g900); border-color: #fff; }
+.wbn-btn-w:hover { background: #E9ECEC; border-color: #E9ECEC; }
+.wbn-btn-o { background: transparent; color: #fff; border-color: rgba(255,255,255,.3); }
+.wbn-btn-o:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.6); }
+
+/* hero + player: one black band, like the homepage hero and workspace sections */
+.wbn-hero { margin-top: -73px; background: var(--black); color: #fff; padding: 150px 0 96px; }
+@media (min-width: 768px) { .wbn-hero { padding-top: 176px; } }
+.wbn-crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13.5px; color: rgba(255,255,255,.5); }
+.wbn-crumbs a:hover { color: #fff; } .wbn-crumbs [aria-current] { color: rgba(255,255,255,.85); }
+.wbn-kick { margin-top: 40px; font-size: 14px; color: rgba(255,255,255,.55); }
+.wbn-kick b { color: #fff; font-weight: 600; }
+.wbn-h1 { margin-top: 18px; max-width: 900px; font-size: clamp(42px, 5.4vw, 76px); font-weight: 300; line-height: 1.04; letter-spacing: -.035em; color: #F9FAFA; text-wrap: balance; }
+.wbn-sub { margin-top: 12px; font-size: clamp(22px, 2.4vw, 32px); font-weight: 300; line-height: 1.25; letter-spacing: -.02em; color: rgba(255,255,255,.55); }
+.wbn-actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; }
+.wbn-facts { margin-top: 64px; display: grid; border-top: 1px solid rgba(255,255,255,.14); }
+.wbn-facts > div { padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+.wbn-facts dt { font-size: 13px; color: rgba(255,255,255,.5); }
+.wbn-facts dd { margin-top: 6px; font-size: 17px; color: #fff; }
+.wbn-facts dd small { display: block; margin-top: 2px; font-size: 13.5px; color: rgba(255,255,255,.5); }
+@media (min-width: 768px) {
+  .wbn-facts { grid-template-columns: 1fr 1fr 1.4fr; border-bottom: 1px solid rgba(255,255,255,.14); }
+  .wbn-facts > div { border-bottom: 0; padding: 22px 28px; } .wbn-facts > div:first-child { padding-left: 0; }
+  .wbn-facts > div + div { border-left: 1px solid rgba(255,255,255,.14); }
+}
+.wbn #watch { background: transparent; padding-top: 56px; }
+.wbn #watch > div { max-width: none; }
+.wbn .wb-player { border: 1px solid rgba(255,255,255,.12); border-radius: 16px; background: var(--night); }
+.wbn .wb-gate { background: rgba(10,13,18,.92); backdrop-filter: blur(6px); }
+.wbn .wb-gate-k { color: rgba(255,255,255,.55); }
+.wbn .wb-gate-p { color: rgba(255,255,255,.72); }
+.wbn .wb-replay { color: rgba(255,255,255,.55); }
+.wbn-under { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 18px; }
+.wbn .wb-status { color: rgba(255,255,255,.7); font-size: 14.5px; }
+.wbn .wb-badge { background: rgba(255,255,255,.1); color: #fff; font-weight: 500; }
+.wbn-under a { font-size: 14.5px; color: #fff; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.35); }
+.wbn-disc { margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.1); display: grid; gap: 10px; }
+.wbn-disc p { font-size: 12.5px; line-height: 1.65; color: rgba(255,255,255,.45); }
+.wbn-disc strong { color: rgba(255,255,255,.8); font-weight: 600; }
+
+/* white cards on grey sections */
+.wbn-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.wbn-meta { margin-top: 56px; display: grid; }
+.wbn-meta > div { padding: 22px 26px; }
+.wbn-meta > div + div { border-top: 1px solid var(--line); }
+.wbn-meta dt { font-size: 13px; color: var(--mute); } .wbn-meta dd { margin-top: 6px; font-size: 16px; color: var(--ink); line-height: 1.4; }
+@media (min-width: 768px) { .wbn-meta { grid-template-columns: repeat(3, 1fr); } .wbn-meta > div + div { border-top: 0; border-left: 1px solid var(--line); } }
+
+.wbn-speakers { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (min-width: 768px) { .wbn-speakers { gap: 24px; } }
+.wbn-sp { overflow: hidden; padding-bottom: 22px; }
+.wbn-sp img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #E6E8E8; border-bottom: 1px solid var(--line); }
+.wbn-sp h3 { margin: 20px 22px 0; font-size: 19px; font-weight: 500; letter-spacing: -.01em; color: var(--ink); }
+.wbn-sp p { margin: 4px 22px 0; font-size: 14.5px; line-height: 1.45; color: var(--mute); }
+.wbn-sp a { display: inline-flex; align-items: center; gap: 6px; margin: 14px 22px 0; font-size: 13.5px; font-weight: 500; color: var(--ink); }
+.wbn-sp a:hover { color: var(--green); }
+
+/* chapters on the dark band (homepage stats band) */
+.wbn-dark .wbn-h2 { color: #FDFDFD; }
+.wbn-dark .wbn-lead { color: rgba(255,255,255,.6); }
+.wbn .wb-ch { border-bottom: 1px solid rgba(255,255,255,.1); }
+.wbn .wb-ch li { border-top: 1px solid rgba(255,255,255,.1); }
+.wbn .wb-ch button { grid-template-columns: 96px minmax(0, 1fr) auto; gap: 28px; padding: 22px 0; color: #fff; }
+.wbn .wb-ch button:hover span { color: var(--mint); }
+.wbn .wb-ch time { color: rgba(255,255,255,.45); }
+.wbn .wb-ch span { font-size: 20px; font-weight: 300; }
+.wbn .wb-ch em { font-size: 12.5px; color: var(--mint); background: rgba(141,226,181,.1); padding: 3px 10px; border-radius: 999px; }
+.wbn .wb-lock { color: rgba(255,255,255,.35); }
+@media (max-width: 767px) { .wbn .wb-ch button { grid-template-columns: 52px minmax(0, 1fr) auto; gap: 14px; } .wbn .wb-ch span { font-size: 17px; } }
+
+/* sign-up: copy left, white form card right (homepage datasheet section) */
+.wbn-signup { display: grid; gap: 36px; align-items: start; }
+@media (min-width: 900px) { .wbn-signup { grid-template-columns: 1fr 1.2fr; gap: 72px; } }
+.wbn-signup .wbn-lead { margin-top: 16px; max-width: 420px; }
+.wbn-form-card { padding: 28px; }
+@media (min-width: 768px) { .wbn-form-card { padding: 36px; } }
+.wbn-form { display: grid; gap: 18px; }
+.wbn-row { display: grid; gap: 18px; }
+@media (min-width: 640px) { .wbn-row { grid-template-columns: 1fr 1fr; } }
+.wbn-form label { display: grid; gap: 8px; font-size: 13.5px; font-weight: 500; color: var(--ink); }
+.wbn-form input { height: 46px; width: 100%; border-radius: 8px; border: 1px solid var(--line); background: var(--grey2); padding: 0 14px; font-size: 15px; color: var(--ink); outline: none; transition: border-color .15s, box-shadow .15s, background .15s; }
+.wbn-form input:focus { background: #fff; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(23,26,29,.07); }
+.wbn-form-foot { margin-top: 6px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.wbn-form-foot p { max-width: 240px; font-size: 13px; color: var(--mute); }
+.wbn .wb-err { color: #B42318; font-size: 14px; }
+.wbn .wb-form input[aria-invalid="true"] { border-color: #D92D20; }
+.wbn .wb-done p:first-child { font-size: 24px; color: var(--ink); }
+.wbn .wb-done [data-done-msg] { margin-top: 10px; font-size: 17px; line-height: 1.6; color: var(--ink2); }
+
+.wbn-hosts { display: grid; gap: 20px; margin-top: 48px; }
+@media (min-width: 768px) { .wbn-hosts { grid-template-columns: 1fr 1fr; } }
+.wbn-host { overflow: hidden; }
+.wbn-host-logo { height: 170px; display: flex; align-items: center; justify-content: center; background: var(--grey); border-bottom: 1px solid var(--line); }
+.wbn-host-logo img { width: auto; }
+.wbn-host > div:last-child { padding: 28px; }
+.wbn-host h3 { font-size: 22px; font-weight: 400; letter-spacing: -.02em; color: var(--ink); }
+.wbn-host p { margin-top: 10px; font-size: 15.5px; line-height: 1.6; color: var(--ink2); }
+.wbn-host p a { color: var(--green); }
+.wbn-host p a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* on this page the dark nav goes near-black once scrolled (not teal) */
+body:has(.wbn) nav[data-wbx-nav="dark"].wbx-solid { background: rgba(10,13,18,.94); }

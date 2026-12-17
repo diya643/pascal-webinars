@@ -117,11 +117,11 @@ def crumbs(*trail):
     return '<nav aria-label="Breadcrumb" class="mb-8 flex flex-wrap items-center gap-2 text-sm text-[#9DB8B1]">' + "".join(out) + "</nav>"
 
 
-def page(path, title, desc, main, extra_head="", extra_js=""):
+def page(path, title, desc, main, extra_head="", extra_js="", og="kotak-ib-poster.jpg"):
     body_tag, head, foot = shell()
     doc = f"""<!DOCTYPE html><html lang="en"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"/><link rel="canonical" href="https://pascalailabs.com{path}"/>
-<meta property="og:title" content="{html.escape(title)}"/><meta property="og:description" content="{html.escape(desc)}"/><meta property="og:image" content="https://pascalailabs.com{M}/kotak-ib-poster.jpg"/>
+<meta property="og:title" content="{html.escape(title)}"/><meta property="og:description" content="{html.escape(desc)}"/><meta property="og:image" content="https://pascalailabs.com{M}/{og}"/>
 <link rel="icon" href="{LIVE}/favicon.ico" sizes="any"/>
 <link rel="stylesheet" href="/_next/static/css/cc52566c6d25cf74.css"/><link rel="stylesheet" href="/_next/static/css/3669333f827b3e40.css"/>
 <link rel="stylesheet" href="{M}/webinars.css"/>{extra_head}
@@ -134,6 +134,8 @@ def page(path, title, desc, main, extra_head="", extra_js=""):
 
 # ---------------------------------------------------------------- /webinars
 WEBINARS = [
+    dict(title="Where Alpha Comes From: When Every Fund House Has AI", href="/webinars/where-alpha-comes-from", date="December 8, 2026", iso="2026-12-08",
+         meta="45 min", img="kotak-amc-card-3x2.webp", alt="Where Alpha Comes From, with Sudheer Guntupalli and Vibhav Viswanathan", cta="Watch the preview"),
     dict(title="Building an AI-Ready Investment Bank: Where Deal Teams Should Start", href=KOTAK, date="November 12, 2026", iso="2026-11-12",
          meta="51 min", img="kotak-ib-card-3x2.webp", alt="Building an AI-Ready Investment Bank, with Shailesh Jha and Vibhav Viswanathan", cta="Watch the preview"),
     dict(title="Beyond Automation: The Future of Agentic AI Workflows", href=LIVE + "/news", date="June 9, 2026", iso="2026-06-09",
@@ -192,7 +194,7 @@ def speaker(img, name, role, org, li):
             f'<img alt="{name}" class="wbx-fill object-cover" src="{M}/{img}" width="600" height="750"/></div>'
             f'<p class="font-sora text-[18px] font-medium tracking-tight text-[#0B1F21] md:text-[19px]">{name}</p>'
             f'<p class="text-[14.5px] leading-snug text-[#33464A]">{role}</p><p class="text-[14.5px] text-[#6B7979]">{org}</p>'
-            f'<a href="{li}" target="_blank" rel="noopener noreferrer" class="mt-3 text-[13.5px] text-[#6B7979] underline decoration-[#D3D9D5] underline-offset-[3px] hover:text-[#0B1F21]">LinkedIn profile</a></div>')
+            + (f'<a href="{li}" target="_blank" rel="noopener noreferrer" class="mt-3 text-[13.5px] text-[#6B7979] underline decoration-[#D3D9D5] underline-offset-[3px] hover:text-[#0B1F21]">LinkedIn profile</a>' if li else "") + '</div>')
 
 
 def kotak():
@@ -212,7 +214,7 @@ def kotak():
 </dl></div></section>
 
 <section id="watch" class="bg-[#031B1E] px-6 md:px-16 pb-16 pt-4 md:pb-20" data-nav-surface="dark" aria-label="Webinar video"><div class="mx-auto w-full max-w-[1152px]">
-<div class="wb-player" data-webinar="kotak-ib-ai-ready-investment-bank" data-preview-start="223.5" data-preview-len="315" data-full-src="">
+<div class="wb-player" data-webinar="kotak-ib-ai-ready-investment-bank" data-length="51 minutes" data-preview-start="223.5" data-preview-len="315" data-full-src="">
 <video class="wb-video" controls playsinline preload="metadata" poster="{M}/kotak-ib-poster.webp" width="1280" height="720" aria-label="Webinar video: Building an AI-Ready Investment Bank"><source src="{M}/kotak-ib-preview.mp4" type="video/mp4"></video>
 <div class="wb-gate" hidden><div class="wb-gate-in"><p class="wb-gate-k">End of the free preview</p><p class="wb-gate-h font-sora">Watch the full 51-minute session</p>
 <p class="wb-gate-p">The rest covers data sources, the ROI case, governance, audience questions and which teams should go first.</p>
@@ -266,6 +268,176 @@ def kotak():
          main, extra_head=ld, extra_js=f'<script src="{M}/webinar.js" defer></script>')
 
 
+# ---------------------------------------------------------------- Kotak AMC page (Sudheer Guntupalli, 8 Dec 2026)
+AMC = "/webinars/where-alpha-comes-from"
+# output timeline of kotak-amc-webinar/output/Kotak-AMC-x-Pascal-AI-Webinar.mp4 (44:57)
+AMC_CHAPTERS = [(0, "0:00", "Introductions"), (78, "1:18", "How AI is changing investment research"), (273, "4:33", "Where an analyst's time goes"),
+                (850, "14:10", "What AI gives back to the desk"), (1212, "20:12", "The ROI of AI"),
+                (1492, "24:52", "Is there still an edge when everyone has AI?"), (1984, "33:04", "Where a fund house should start"),
+                (2331, "38:51", "Audience Q&A: trusting AI output"), (2566, "42:46", "Cutting through the AI hype")]
+AMC_PREVIEW = {78: "In the preview", 273: "Starts in the preview"}  # preview clip = full 1:17.7 to 6:21.3
+
+AMC_DISCLAIMER = ("The views expressed in this webinar are the speakers' personal views and do not necessarily reflect the views of Kotak Mahindra Asset Management Company, "
+                  "Kotak Mahindra Group, Pascal AI Labs or any other organisation. This session is for information only and does not constitute investment advice or a recommendation.")
+AMC_NO_RECO = ("Any companies, stocks, sectors or mutual fund schemes mentioned in this session are used only as examples to explain a point. "
+               "Nothing in it is a recommendation or solicitation to buy, sell or hold any security or scheme, and it should not be relied on for any investment decision. "
+               "Please consult your financial adviser before investing. Mutual fund investments are subject to market risks; read all scheme related documents carefully.")
+
+AMC_FAQ = [  # the live homepage FAQ, word for word (17 Dec 2026)
+    ("How does Pascal manage my data?", "AES-256 encryption in transit and at rest, SOC 2 Type II infrastructure, strict access controls and an audit log on every action. Pascal can run on-prem or inside your VPC."),
+    ("Can I upload my own data to Pascal?", "Yes. PDFs, Excel, PowerPoint, Word and images. Pascal extracts and analyses each file while preserving its original structure, and the Pascal Data Agent turns them into structured, entity-tagged data."),
+    ("How does Pascal fit into existing workflows?", "Pascal works in Excel, PowerPoint, Word, Outlook, Teams and Slack, connects to SharePoint and your data providers, and brings your context into any LLM through MCP. Teams keep their existing habits, from the front office to the back office."),
+    ("How does Pascal use my data?", "Pascal does not use your prompts or data for model training. Your data only serves your team, and every user sees only what their role allows."),
+    ("How quickly can my team get started with Pascal?", "Full deployment takes under four weeks, including connecting your systems and setting permissions."),
+    ("What kind of accuracy can I expect from Pascal?", "Every output carries source citations, and every claim is auditable back to the filing, transcript or document it came from."),
+]
+
+
+def amc():
+    chapters = "".join(
+        f'<li data-t="{t}"><button type="button"><time>{ts}</time><span>{html.escape(n)}</span>'
+        + (f'<em>{AMC_PREVIEW[t]}</em>' if t in AMC_PREVIEW else f'<i class="wb-lock">{LOCK}</i>') + "</button></li>" for t, ts, n in AMC_CHAPTERS)
+    li_icon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>'
+
+    def sp(img, name, role, org, li):
+        return (f'<div class="wbn-card wbn-sp"><img alt="{name}" src="{M}/{img}" width="800" height="1000"/><h3>{name}</h3><p>{role}<br>{org}</p>'
+                f'<a href="{li}" target="_blank" rel="noopener noreferrer">{li_icon}LinkedIn</a></div>')
+
+    main = f"""<div class="wbn">
+<section class="wbn-hero" data-nav-surface="hero" aria-labelledby="page-title"><div class="wbn-in">
+<nav aria-label="Breadcrumb" class="wbn-crumbs"><a href="{LIVE}/">Home</a><span aria-hidden="true">/</span><a href="/webinars">Webinars</a><span aria-hidden="true">/</span><span aria-current="page">Kotak Mutual Fund</span></nav>
+<p class="wbn-kick"><b>Webinar</b>&nbsp;&nbsp;·&nbsp;&nbsp;Kotak Mutual Fund x Pascal AI</p>
+<h1 id="page-title" class="wbn-h1">Where Alpha Comes From</h1>
+<p class="wbn-sub">When Every Fund House Has AI</p>
+<div class="wbn-actions"><a href="#watch" class="wbn-btn wbn-btn-w">Watch the preview</a><a href="#access" class="wbn-btn wbn-btn-o">Get the full recording</a></div>
+<dl class="wbn-facts"><div><dt>Recorded</dt><dd>8 December 2026</dd></div><div><dt>Length</dt><dd>45 minutes<small>First 5 minutes free to watch</small></dd></div>
+<div><dt>Speakers</dt><dd>Sudheer Guntupalli and Vibhav Viswanathan<small>Kotak Mahindra AMC · Pascal AI Labs</small></dd></div></dl>
+
+<div id="watch" aria-label="Webinar video">
+<div class="wb-player" data-webinar="kotak-amc-where-alpha-comes-from" data-length="45 minutes" data-preview-start="77.7" data-preview-len="303.6" data-full-src="">
+<video class="wb-video" controls playsinline preload="metadata" poster="{M}/kotak-amc-poster.webp" width="1280" height="720" aria-label="Webinar video: Where Alpha Comes From"><source src="{M}/kotak-amc-preview.mp4" type="video/mp4"></video>
+<div class="wb-gate" hidden><div class="wb-gate-in"><p class="wb-gate-k">End of the free preview</p><p class="wb-gate-h">Watch the full 45-minute session</p>
+<p class="wb-gate-p">The rest covers the three I's of ideation, what AI gives back to the desk, the ROI case, where the edge comes from and audience questions on trust.</p>
+<a class="wbn-btn wbn-btn-w" href="#access">Sign up to keep watching</a>
+<button type="button" class="wb-replay">Replay the preview</button></div></div></div>
+<div class="wbn-under"><p class="wb-status"><span class="wb-badge">Free preview</span><span data-status>5 minutes of 45. Sign up for the full recording.</span></p><a href="#access">Get the full recording</a></div>
+<div class="wbn-disc"><p><strong>Disclaimer.</strong> {AMC_DISCLAIMER}</p><p><strong>No stock recommendation.</strong> {AMC_NO_RECO}</p></div>
+</div></div></section>
+
+<section class="wbn-sec wbn-grey" aria-labelledby="about-title"><div class="wbn-in"><div class="wbn-split">
+<h2 id="about-title" class="wbn-h2">About the webinar</h2>
+<div><p class="wbn-lead">AI has moved into the investment process faster than most fund houses expected. In Mercer&#x27;s February 2026 survey of 131 asset managers globally, 55% had integrated AI into at least one of their investment processes, and 91% plan to increase their use of AI over the next 12 months. As the same models reach every desk and get cheaper each year, access to AI will stop being an advantage on its own. The open question for active managers is where the edge goes next.</p>
+<p class="wbn-lead"><strong>Sudheer Guntupalli</strong>, Fund Manager at Kotak Mahindra AMC, and <strong>Vibhav Viswanathan</strong>, co-founder and CEO of Pascal AI Labs, take on that question from 2 sides: the investment desk, and the work of building AI for financial institutions. They discuss what AI has already changed in investment research and why access to models alone won&#x27;t stay a differentiator. They also cover why a firm&#x27;s proprietary research, institutional memory and ability to update its views may matter more, how the jobs of analysts and fund managers will change, and what governance a fund house needs before AI can influence an investment decision.</p></div></div>
+<dl class="wbn-meta wbn-card"><div><dt>Format</dt><dd>Recorded fireside conversation with audience Q&amp;A</dd></div><div><dt>For</dt><dd>Fund managers, research analysts and investment heads</dd></div><div><dt>Access</dt><dd>Free preview, full recording after sign-up</dd></div></dl>
+</div></section>
+
+<section class="wbn-sec wbn-grey2" aria-labelledby="speakers-title"><div class="wbn-in wbn-split">
+<h2 id="speakers-title" class="wbn-h2">Speakers</h2><div class="wbn-speakers">
+{sp("speaker-sudheer.webp", "Sudheer Guntupalli", "Fund Manager", "Kotak Mahindra AMC", "https://www.linkedin.com/in/sudheer-guntupalli-8482186b/")}
+{sp("speaker-vibhav-wbn.webp", "Vibhav Viswanathan", "Co-founder and CEO", "Pascal AI Labs", "https://www.linkedin.com/in/vibhav-viswanathan-13550015")}
+</div></div></section>
+
+<section class="wbn-sec wbn-dark" data-nav-surface="dark" aria-labelledby="ch-title"><div class="wbn-in wbn-split">
+<div><h2 id="ch-title" class="wbn-h2">What&#x27;s covered</h2><p class="wbn-lead" style="margin-top:16px;font-size:16px;max-width:340px">Nine chapters. The free preview covers the first two; pick any chapter after you sign up.</p></div>
+<ol class="wb-ch m-0 list-none p-0">{chapters}</ol></div></section>
+
+<section id="access" class="wbn-sec wbn-grey" aria-labelledby="access-title"><div class="wbn-in wbn-signup">
+<div><h2 id="access-title" class="wbn-h2">Watch the full recording</h2><p class="wbn-lead">Share a few details to watch all 45 minutes, including the audience questions.</p></div>
+<div class="wbn-card wbn-form-card"><form class="wb-form wbn-form" data-webinar-form novalidate>
+<div class="wbn-row"><label>Full name<input autoComplete="name" required name="name"/></label><label>Work email<input type="email" autoComplete="email" required name="email"/></label></div>
+<div class="wbn-row"><label>Company name<input autoComplete="organization" required name="organization"/></label><label>Job title<input autoComplete="organization-title" required name="jobTitle"/></label></div>
+<p class="wb-err" role="alert" hidden></p>
+<div class="wbn-form-foot"><p>By submitting, you agree to be contacted by us about this and future sessions.</p><button type="submit" class="wbn-btn">Watch the full session</button></div></form>
+<div class="wb-done" hidden><p>You&#x27;re in</p><p data-done-msg></p></div></div></div></section>
+
+<section class="wbn-sec wbn-grey2" aria-labelledby="host-title"><div class="wbn-in"><h2 id="host-title" class="wbn-h2">Hosted by</h2><div class="wbn-hosts">
+<div class="wbn-card wbn-host"><div class="wbn-host-logo"><img alt="Pascal AI" src="{M}/pascal-logo.png" style="height:44px"/></div>
+<div><h3>Pascal AI Labs</h3><p>Context-driven AI agents for institutional finance, across the front, middle and back office for <a href="{LIVE}/solutions/banking">banks</a>, <a href="{LIVE}/solutions/hedge-funds">hedge funds</a> and <a href="{LIVE}/solutions/asset-wealth-management">asset managers</a>.</p></div></div>
+<div class="wbn-card wbn-host"><div class="wbn-host-logo"><img alt="Kotak Mutual Fund" src="{M}/kotak-mf-logo.png" style="height:64px"/></div>
+<div><h3>Kotak Mutual Fund</h3><p>Managed by Kotak Mahindra Asset Management Company, the asset management arm of the Kotak Mahindra Group.</p></div></div>
+</div></div></section>
+</div>
+{faq(AMC_FAQ)}"""
+    ld = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Where Alpha Comes From: When Every Fund House Has AI",'
+          '"description":"Sudheer Guntupalli (Fund Manager, Kotak Mahindra AMC) and Vibhav Viswanathan (Co-founder and CEO, Pascal AI Labs) on where the edge comes from when every fund house has AI.",'
+          f'"thumbnailUrl":"https://pascalailabs.com{M}/kotak-amc-poster.jpg","uploadDate":"2026-12-17","duration":"PT44M57S",'
+          f'"contentUrl":"https://pascalailabs.com{M}/kotak-amc-preview.mp4","publisher":{{"@type":"Organization","name":"Pascal AI Labs"}}}}</script>')
+    page(AMC, "Where Alpha Comes From | Webinar | Pascal AI",
+         "Webinar with Kotak Mutual Fund on where the edge comes from when every fund house has AI: analyst time, ROI, institutional context and trusting AI output.",
+         main, extra_head=ld, extra_js=f'<script src="{M}/webinar.js" defer></script>', og="kotak-amc-poster.jpg")
+
+
+# ---------------------------------------------------------------- demo-request thank-you
+# The one-click "Yes, set up a demo for me" link in the Kotak IB cold email lands here. Kit tags the clicker
+# (link trigger), so this page only has to confirm. Not linked from the site, not indexed.
+RECORDING = "https://drive.google.com/file/d/1Hb_eTYlIS2VAoK7Zj2oc_fkcNep62COk/view"
+
+
+def demo_requested():
+    main = f"""<section class="-mt-[73px] bg-[#052A2E] text-white" data-nav-surface="hero" aria-labelledby="page-title">
+<div class="{IN} pb-24 pt-36 md:pt-[180px]"><div class="max-w-[760px]">
+<div id="ask"><p class="wbx-kick flex flex-wrap items-center gap-3.5 text-[15px] text-white/78"><span class="border-r border-white/35 pr-3.5 font-medium text-white">Demo request</span><span>One last step</span></p>
+<h1 id="page-title" class="wbx-h1 mt-6 max-w-[980px] font-sora text-[clamp(36px,4.4vw,64px)] font-normal leading-[1.04] tracking-[-0.04em] text-white">Confirm your demo request</h1>
+<p class="mt-6 max-w-[620px] text-lg leading-relaxed text-[#B7CCC6]">Click below and someone from the Pascal team will email you to set up a 15-minute demo at a time that suits you.</p>
+<div class="mt-10 flex flex-wrap gap-4"><button type="button" id="confirm" class="inline-flex h-11 items-center justify-center rounded-full bg-white px-6 text-[15px] font-medium text-[#052A2E] hover:bg-white/90">Confirm my demo request</button></div></div>
+<div id="done" hidden><p class="wbx-kick flex flex-wrap items-center gap-3.5 text-[15px] text-white/78"><span class="border-r border-white/35 pr-3.5 font-medium text-white">Demo request</span><span>Received</span></p>
+<p class="wbx-h1 mt-6 max-w-[980px] font-sora text-[clamp(36px,4.4vw,64px)] font-normal leading-[1.04] tracking-[-0.04em] text-white">Thank you. We&#x27;ll be in touch shortly.</p>
+<p class="mt-6 max-w-[620px] text-lg leading-relaxed text-[#B7CCC6]">We&#x27;ll run the workflows Shailesh describes on your team&#x27;s own material.</p>
+<div class="mt-10 flex flex-wrap gap-4"><a href="{RECORDING}" target="_blank" rel="noopener" class="inline-flex h-11 items-center justify-center rounded-full bg-white px-6 text-[15px] font-medium text-[#052A2E] hover:bg-white/90">Watch the recording</a>
+<a href="{LIVE}/platform" class="inline-flex h-11 items-center justify-center rounded-full border border-white/40 px-6 text-[15px] font-medium text-white hover:bg-white/10">Explore the platform</a></div></div>
+</div></div></section>"""
+    page("/webinars/demo-requested", "Thank you | Pascal AI", "Your demo request has been received.", main,
+         extra_head='<meta name="robots" content="noindex, nofollow"/>', extra_js=ALERT_JS.replace("__SRC__", "kotak"))
+
+
+# Same demo ask, for Alpha & Agents Substack posts (link in the post's closing section).
+SUBSTACK = "https://vibhavviswanathan.substack.com"
+
+
+def demo_requested_newsletter():
+    main = f"""<section class="-mt-[73px] bg-[#052A2E] text-white" data-nav-surface="hero" aria-labelledby="page-title">
+<div class="{IN} pb-24 pt-36 md:pt-[180px]"><div class="max-w-[760px]">
+<div id="ask"><p class="wbx-kick flex flex-wrap items-center gap-3.5 text-[15px] text-white/78"><span class="border-r border-white/35 pr-3.5 font-medium text-white">Demo request</span><span>One last step</span></p>
+<h1 id="page-title" class="wbx-h1 mt-6 max-w-[980px] font-sora text-[clamp(36px,4.4vw,64px)] font-normal leading-[1.04] tracking-[-0.04em] text-white">Confirm your demo request</h1>
+<p class="mt-6 max-w-[620px] text-lg leading-relaxed text-[#B7CCC6]">Leave your work email and someone from the Pascal team will write to you to set up a 15-minute demo at a time that suits you.</p>
+<style>#demo-email::placeholder{{color:rgba(255,255,255,.6)}}#demo-email:focus{{border-color:#fff}}</style><form id="demo-form" class="mt-10 flex flex-wrap" style="max-width:620px;gap:12px"><label for="demo-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Work email</label>
+<input id="demo-email" type="email" required autocomplete="email" placeholder="Work email" style="height:44px;min-width:260px;flex:1;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);padding:0 20px;font-size:15px;color:#fff;outline:none"/>
+<button type="submit" id="confirm" class="inline-flex h-11 items-center justify-center rounded-full bg-white px-6 text-[15px] font-medium text-[#052A2E] hover:bg-white/90">Confirm my demo request</button></form></div>
+<div id="done" hidden><p class="wbx-kick flex flex-wrap items-center gap-3.5 text-[15px] text-white/78"><span class="border-r border-white/35 pr-3.5 font-medium text-white">Demo request</span><span>Received</span></p>
+<p class="wbx-h1 mt-6 max-w-[980px] font-sora text-[clamp(36px,4.4vw,64px)] font-normal leading-[1.04] tracking-[-0.04em] text-white">Thank you. We&#x27;ll be in touch shortly.</p>
+<p class="mt-6 max-w-[620px] text-lg leading-relaxed text-[#B7CCC6]">We&#x27;ll walk through Pascal on your team&#x27;s own material.</p>
+<div class="mt-10 flex flex-wrap gap-4"><a href="{SUBSTACK}" target="_blank" rel="noopener" class="inline-flex h-11 items-center justify-center rounded-full bg-white px-6 text-[15px] font-medium text-[#052A2E] hover:bg-white/90">Read Alpha &amp; Agents</a>
+<a href="{LIVE}/platform" class="inline-flex h-11 items-center justify-center rounded-full border border-white/40 px-6 text-[15px] font-medium text-white hover:bg-white/10">Explore the platform</a></div></div>
+</div></div></section>"""
+    page("/newsletter/demo-requested", "Thank you | Pascal AI", "Your demo request has been received.", main,
+         extra_head='<meta name="robots" content="noindex, nofollow"/>', extra_js=NEWSLETTER_JS)
+
+
+# The page always asks for a work email, so every alert names a real address. From Kit the link also carries
+# ?s={{ subscriber.id }} (src=aakit), which adds their Kit profile to the alert.
+# Substack can't put a subscriber id in the link, so there this page asks for a work email and sends it in the POST body
+# (never in the URL). ?p=<post key> names the post in the alert.
+NEWSLETTER_JS = """<script>(function(){var q=new URLSearchParams(location.search),pk=(q.get("p")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60),s=(q.get("s")||"").replace(/[^0-9]/g,""),t0=Date.now(),mv=0;
+history.replaceState(null,"",location.pathname);
+var em=document.getElementById("demo-email");
+["mousemove","touchstart","scroll","keydown"].forEach(function(e){addEventListener(e,function(){mv++},{passive:true})});
+document.getElementById("demo-form").addEventListener("submit",function(ev){ev.preventDefault();
+var d={dt:Date.now()-t0,mv:mv,tr:ev.isTrusted?1:0,wd:navigator.webdriver?1:0};
+fetch("https://alpha-agents-mailer.vercel.app/api/demo-click?src="+(s?"aakit":"aa")+"&s="+s+"&p="+pk+"&h="+encodeURIComponent(JSON.stringify(d)),{method:"POST",keepalive:true,mode:"cors",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em.value.trim()})}).catch(function(){});
+document.getElementById("ask").hidden=true;document.getElementById("done").hidden=false;});})();</script>"""
+
+
+# Tells the team someone asked: one call to the alpha-agents-mailer alert endpoint, which emails marketing@
+# with a link to the subscriber in Kit. Runs in the browser, so link scanners that don't run JS won't trigger it.
+ALERT_JS = """<script>(function(){var q=new URLSearchParams(location.search),s=(q.get("s")||"").replace(/[^0-9]/g,""),t0=Date.now(),mv=0;
+history.replaceState(null,"",location.pathname);
+["mousemove","touchstart","scroll","keydown"].forEach(function(e){addEventListener(e,function(){mv++},{passive:true})});
+document.getElementById("confirm").addEventListener("click",function(ev){
+var d={dt:Date.now()-t0,mv:mv,tr:ev.isTrusted?1:0,wd:navigator.webdriver?1:0,px:ev.clientX||0};
+fetch("https://alpha-agents-mailer.vercel.app/api/demo-click?src=__SRC__&s="+s+"&h="+encodeURIComponent(JSON.stringify(d)),{method:"POST",keepalive:true,mode:"cors"}).catch(function(){});
+document.getElementById("ask").hidden=true;document.getElementById("done").hidden=false;});})();</script>"""
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -276,6 +448,9 @@ def main():
         shutil.copy(SRC / f, media / f)
     hub()
     kotak()
+    amc()
+    demo_requested()
+    demo_requested_newsletter()
     print("built", sorted(str(p.relative_to(OUT)) for p in OUT.rglob("index.html")))
 
 

@@ -48,7 +48,7 @@
     document.querySelectorAll(".wb-ch .wb-lock").forEach((l) => l.remove());
     document.querySelectorAll(".wb-ch em").forEach((l) => l.remove());
     badge.textContent = "Full session";
-    status.textContent = "51 minutes. Use the chapters below to jump to a topic.";
+    status.textContent = (player.dataset.length || "51 minutes") + ". Use the chapters below to jump to a topic.";
   };
 
   const unlocked = (who, onLoad) => {
